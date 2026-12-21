@@ -108,6 +108,11 @@ impl MessagePipe {
 
         ws.return_request_stream(stream);
 
+        // Signal's requests stop when the socket's task ends; its error says why.
+        if let Some(Err(error)) = ws.outcome().await {
+            sink.send(Err(error)).await?;
+        }
+
         Ok(())
     }
 
