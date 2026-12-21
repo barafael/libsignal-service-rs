@@ -1280,5 +1280,4 @@ mod tests {
         assert!(!ContentBody::SynchronizeMessage(blocked).urgent());
         assert!(!ContentBody::SynchronizeMessage(sent).urgent());
     }
-
 }
